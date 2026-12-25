@@ -1,0 +1,15 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "1. Bật hệ thống", "type": "process", "command": "docker",
+      "args": ["compose", "start"], "problemMatcher": [] },
+    { "label": "2. Kiểm tra dịch vụ", "type": "process", "command": "docker",
+      "args": ["compose", "ps"], "problemMatcher": [] },
+    { "label": "3. Chạy bộ phát hiện", "type": "process",
+      "command": "${env:LOCALAPPDATA}\\Programs\\Python\\Python313\\python.exe",
+      "args": ["detect.py"], "presentation": { "panel": "dedicated" },
+      "problemMatcher": [] },
+    { "label": "4. Tắt hệ thống", "type": "process", "command": "docker",
+      "args": ["compose", "stop"], "problemMatcher": [] }
+  ]
+}
